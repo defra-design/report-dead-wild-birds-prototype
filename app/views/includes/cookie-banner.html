@@ -11,23 +11,34 @@ prototype, so nothing is actually loaded or blocked.
 Shown only on versions with cookieBanner set in app/lib/versions.js. The
 "View cookies" and "change your cookie settings" links go to the version's
 own cookies page (app/views/<version>/cookies.html).
+
+Welsh strings (version.lang == 'cy') come from the translation grid banner row;
+the two intro paragraphs and the accepted/rejected confirmation messages are
+composed from the standard GOV.UK Welsh cookie wording — confirm with the
+translator. (The cookies settings page itself is not yet translated.)
 #}
-<div class="govuk-cookie-banner" data-nosnippet role="region" aria-label="Cookies on {{ serviceName }}" data-cookie-banner hidden>
+{% set cy = version.lang == 'cy' %}
+<div class="govuk-cookie-banner" data-nosnippet role="region" aria-label="{% if cy %}Cwcis ar {{ serviceName }}{% else %}Cookies on {{ serviceName }}{% endif %}" data-cookie-banner hidden>
 
   <div class="govuk-cookie-banner__message govuk-width-container" data-cookie-banner-message="question">
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
-        <h2 class="govuk-cookie-banner__heading govuk-heading-m">Cookies on {{ serviceName }}</h2>
+        <h2 class="govuk-cookie-banner__heading govuk-heading-m">{% if cy %}Cwcis ar {{ serviceName }}{% else %}Cookies on {{ serviceName }}{% endif %}</h2>
         <div class="govuk-cookie-banner__content">
-          <p class="govuk-body">We use some essential cookies to make this service work.</p>
-          <p class="govuk-body">We’d also like to use analytics cookies so we can understand how you use the service and make improvements.</p>
+          {% if cy %}
+            <p class="govuk-body">Rydym yn defnyddio rhai cwcis hanfodol i wneud i'r gwasanaeth hwn weithio.</p>
+            <p class="govuk-body">Hoffem hefyd ddefnyddio cwcis dadansoddol er mwyn i ni ddeall sut rydych chi'n defnyddio'r gwasanaeth a gwneud gwelliannau.</p>
+          {% else %}
+            <p class="govuk-body">We use some essential cookies to make this service work.</p>
+            <p class="govuk-body">We’d also like to use analytics cookies so we can understand how you use the service and make improvements.</p>
+          {% endif %}
         </div>
       </div>
     </div>
     <div class="govuk-button-group">
-      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-accept>Accept analytics cookies</button>
-      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-reject>Reject analytics cookies</button>
-      <a class="govuk-link" href="{{ basePath }}/cookies">View cookies</a>
+      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-accept>{% if cy %}Derbyn cwcis dadansoddol{% else %}Accept analytics cookies{% endif %}</button>
+      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-reject>{% if cy %}Gwrthod cwcis dadansoddol{% else %}Reject analytics cookies{% endif %}</button>
+      <a class="govuk-link" href="{{ basePath }}/cookies">{% if cy %}Gweld cwcis{% else %}View cookies{% endif %}</a>
     </div>
   </div>
 
@@ -35,12 +46,16 @@ own cookies page (app/views/<version>/cookies.html).
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <div class="govuk-cookie-banner__content">
-          <p class="govuk-body">You’ve accepted analytics cookies. You can <a class="govuk-link" href="{{ basePath }}/cookies">change your cookie settings</a> at any time.</p>
+          {% if cy %}
+            <p class="govuk-body">Rydych chi wedi derbyn cwcis dadansoddol. Gallwch chi <a class="govuk-link" href="{{ basePath }}/cookies">newid eich gosodiadau cwcis</a> unrhyw bryd.</p>
+          {% else %}
+            <p class="govuk-body">You’ve accepted analytics cookies. You can <a class="govuk-link" href="{{ basePath }}/cookies">change your cookie settings</a> at any time.</p>
+          {% endif %}
         </div>
       </div>
     </div>
     <div class="govuk-button-group">
-      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-hide>Hide cookie message</button>
+      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-hide>{% if cy %}Cuddio neges cwcis{% else %}Hide cookie message{% endif %}</button>
     </div>
   </div>
 
@@ -48,12 +63,16 @@ own cookies page (app/views/<version>/cookies.html).
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <div class="govuk-cookie-banner__content">
-          <p class="govuk-body">You’ve rejected analytics cookies. You can <a class="govuk-link" href="{{ basePath }}/cookies">change your cookie settings</a> at any time.</p>
+          {% if cy %}
+            <p class="govuk-body">Rydych chi wedi gwrthod cwcis dadansoddol. Gallwch chi <a class="govuk-link" href="{{ basePath }}/cookies">newid eich gosodiadau cwcis</a> unrhyw bryd.</p>
+          {% else %}
+            <p class="govuk-body">You’ve rejected analytics cookies. You can <a class="govuk-link" href="{{ basePath }}/cookies">change your cookie settings</a> at any time.</p>
+          {% endif %}
         </div>
       </div>
     </div>
     <div class="govuk-button-group">
-      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-hide>Hide cookie message</button>
+      <button type="button" class="govuk-button" data-module="govuk-button" data-cookie-banner-hide>{% if cy %}Cuddio neges cwcis{% else %}Hide cookie message{% endif %}</button>
     </div>
   </div>
 

@@ -58,6 +58,11 @@ const VERSIONS = [
     date: '1 October 2026',
     current: false,
     lang: 'cy',
+    // Match v6's beta furniture so the Welsh banner, cookie banner and survey
+    // link (all now translated) appear on the Welsh version too.
+    cookieBanner: true,
+    phase: 'beta',
+    feedbackUrl: 'https://defragroup.eu.qualtrics.com/jfe/form/SV_eyq0grlLV8o4xJs',
     altLang: { id: 'v6', label: 'English', lang: 'en' },
     changes: [
       'Welsh-language version of version 6',

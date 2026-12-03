@@ -1,6 +1,6 @@
 {% extends "layouts/question.html" %}
 
-{% set pageName = "Enter the postcode" %}
+{% set pageName = "Nodwch y cod post" %}
 {% set backLink = "/location" %}
 
 {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -10,21 +10,26 @@
 {% block form %}
 <form method="post" novalidate>
 
-  <h1 class="govuk-heading-l">Enter the postcode</h1>
+  <h1 class="govuk-heading-l">Nodwch y cod post</h1>
 
-  <p class="govuk-body">Enter the postcode and select the address.</p>
+  <p class="govuk-body">Nodwch y cod post a dewiswch y cyfeiriad.</p>
 
   {# Three ways to give an address (toggled by JavaScript, see application.js):
      look up a postcode and pick from a list, or enter the address lines
      manually. The postcode lookup is a prototype stand-in: only "NG7 5JH"
-     returns a canned list of addresses. #}
+     returns a canned list of addresses.
+
+     Some prototype-only lookup strings below (e.g. "Dewiswch gyfeiriad",
+     "X cyfeiriad wedi'u canfod", "Ni allwn ddod o hyd i'ch cyfeiriad yn y
+     rhestr", "Nid oes cyfeiriadau…") are composed from approved terms and
+     should be confirmed with the translator. #}
   {% set selectShown = data.location.addressSelected if data.location else false %}
   {% set manualShown = (data.location.addressLine1 or data.location.addressTown or data.location.addressPostcode) if data.location else false %}
 
   {# 1. Postcode entry #}
   <div id="address-lookup"{% if selectShown or manualShown %} hidden{% endif %}>
     {{ govukInput({
-      label: { text: "Postcode", classes: "govuk-label--s" },
+      label: { text: "Cod post", classes: "govuk-label--s" },
       id: "postcode",
       name: "postcode",
       classes: "govuk-input--width-10",
@@ -32,20 +37,20 @@
       errorMessage: { text: errors.postcode } if errors.postcode,
       value: data.location.postcode if data.location
     }) }}
-    {{ govukButton({ text: "Find address", classes: "govuk-button--secondary govuk-!-margin-top-2", type: "button", attributes: { id: "address-find-btn" } }) }}
-    <p class="govuk-body" id="address-no-results" hidden>No addresses found for that postcode. You can enter the address manually.</p>
-    <p class="govuk-body"><a class="govuk-link" href="#" id="address-manual-link">I want to enter the address lines manually</a></p>
+    {{ govukButton({ text: "Dewch o hyd i'r cyfeiriad", classes: "govuk-button--secondary govuk-!-margin-top-2", type: "button", attributes: { id: "address-find-btn" } }) }}
+    <p class="govuk-body" id="address-no-results" hidden>Ni chafwyd hyd i unrhyw gyfeiriadau ar gyfer y cod post hwnnw. Gallwch nodi'r cyfeiriad â llaw.</p>
+    <p class="govuk-body"><a class="govuk-link" href="#" id="address-manual-link">Rwyf am lenwi llinellau'r cyfeiriad â llaw</a></p>
   </div>
 
   {# 2. Select an address from the postcode lookup #}
   <div id="address-select"{% if not selectShown %} hidden{% endif %}>
-    <p class="govuk-body"><span id="address-found-postcode">{{ data.location.postcode if data.location }}</span> <a class="govuk-link govuk-!-margin-left-2" href="#" id="address-change-link">Change</a></p>
+    <p class="govuk-body"><span id="address-found-postcode">{{ data.location.postcode if data.location }}</span> <a class="govuk-link govuk-!-margin-left-2" href="#" id="address-change-link">Newid</a></p>
     {{ govukSelect({
       id: "addressSelected",
       name: "addressSelected",
-      label: { text: "Select an address", classes: "govuk-label--s" },
+      label: { text: "Dewiswch gyfeiriad", classes: "govuk-label--s" },
       items: [
-        { value: "", text: "10 addresses found" },
+        { value: "", text: "10 cyfeiriad wedi'u canfod" },
         { value: "Community Training Portal Ltd, 95 Gregory Boulevard, Nottingham, NG7 5JH", text: "Community Training Portal Ltd, 95 Gregory Boulevard, Nottingham, NG7 5JH", selected: data.location.addressSelected == "Community Training Portal Ltd, 95 Gregory Boulevard, Nottingham, NG7 5JH" if data.location },
         { value: "97 Gregory Boulevard, Nottingham, NG7 5JH", text: "97 Gregory Boulevard, Nottingham, NG7 5JH", selected: data.location.addressSelected == "97 Gregory Boulevard, Nottingham, NG7 5JH" if data.location },
         { value: "99 Gregory Boulevard, Nottingham, NG7 5JH", text: "99 Gregory Boulevard, Nottingham, NG7 5JH", selected: data.location.addressSelected == "99 Gregory Boulevard, Nottingham, NG7 5JH" if data.location },
@@ -58,56 +63,59 @@
         { value: "113 Gregory Boulevard, Nottingham, NG7 5JH", text: "113 Gregory Boulevard, Nottingham, NG7 5JH", selected: data.location.addressSelected == "113 Gregory Boulevard, Nottingham, NG7 5JH" if data.location }
       ]
     }) }}
-    <p class="govuk-body govuk-!-margin-top-3"><a class="govuk-link" href="#" id="address-cantfind-link">I can’t find my address in the list</a></p>
+    <p class="govuk-body govuk-!-margin-top-3"><a class="govuk-link" href="#" id="address-cantfind-link">Ni allaf ddod o hyd i'm cyfeiriad yn y rhestr</a></p>
   </div>
 
   {# 3. Manual entry #}
   <div id="address-manual"{% if not manualShown %} hidden{% endif %}>
-    {{ govukInput({ label: { text: "Building and street", classes: "govuk-label--s" }, id: "addressLine1", name: "addressLine1", autocomplete: "address-line1", value: data.location.addressLine1 if data.location }) }}
-    {{ govukInput({ label: { text: "Building and street line 2", classes: "govuk-visually-hidden" }, id: "addressLine2", name: "addressLine2", autocomplete: "address-line2", value: data.location.addressLine2 if data.location }) }}
-    {{ govukInput({ label: { text: "Town or city", classes: "govuk-label--s" }, id: "addressTown", name: "addressTown", classes: "govuk-!-width-two-thirds", autocomplete: "address-level2", value: data.location.addressTown if data.location }) }}
-    {{ govukInput({ label: { text: "County (optional)", classes: "govuk-label--s" }, id: "addressCounty", name: "addressCounty", classes: "govuk-!-width-two-thirds", value: data.location.addressCounty if data.location }) }}
-    {{ govukInput({ label: { text: "Postcode", classes: "govuk-label--s" }, id: "addressPostcode", name: "addressPostcode", classes: "govuk-input--width-10", autocomplete: "postal-code", value: data.location.addressPostcode if data.location }) }}
+    {{ govukInput({ label: { text: "Adeilad a stryd", classes: "govuk-label--s" }, id: "addressLine1", name: "addressLine1", autocomplete: "address-line1", value: data.location.addressLine1 if data.location }) }}
+    {{ govukInput({ label: { text: "Adeilad a stryd llinell 2", classes: "govuk-visually-hidden" }, id: "addressLine2", name: "addressLine2", autocomplete: "address-line2", value: data.location.addressLine2 if data.location }) }}
+    {{ govukInput({ label: { text: "Tref neu ddinas", classes: "govuk-label--s" }, id: "addressTown", name: "addressTown", classes: "govuk-!-width-two-thirds", autocomplete: "address-level2", value: data.location.addressTown if data.location }) }}
+    {{ govukInput({ label: { text: "Sir (dewisol)", classes: "govuk-label--s" }, id: "addressCounty", name: "addressCounty", classes: "govuk-!-width-two-thirds", value: data.location.addressCounty if data.location }) }}
+    {{ govukInput({ label: { text: "Cod post", classes: "govuk-label--s" }, id: "addressPostcode", name: "addressPostcode", classes: "govuk-input--width-10", autocomplete: "postal-code", value: data.location.addressPostcode if data.location }) }}
     {{ govukSelect({
       id: "addressCountry",
       name: "addressCountry",
-      label: { text: "Country", classes: "govuk-label--s" },
+      label: { text: "Gwlad", classes: "govuk-label--s" },
       classes: "govuk-!-width-two-thirds",
       items: [
-        { value: "", text: "Select a country" },
-        { value: "england", text: "England", selected: data.location.addressCountry == "england" if data.location },
-        { value: "scotland", text: "Scotland", selected: data.location.addressCountry == "scotland" if data.location },
-        { value: "wales", text: "Wales", selected: data.location.addressCountry == "wales" if data.location },
-        { value: "northern-ireland", text: "Northern Ireland", selected: data.location.addressCountry == "northern-ireland" if data.location }
+        { value: "", text: "Dewiswch wlad" },
+        { value: "england", text: "Lloegr", selected: data.location.addressCountry == "england" if data.location },
+        { value: "scotland", text: "Yr Alban", selected: data.location.addressCountry == "scotland" if data.location },
+        { value: "wales", text: "Cymru", selected: data.location.addressCountry == "wales" if data.location },
+        { value: "northern-ireland", text: "Gogledd Iwerddon", selected: data.location.addressCountry == "northern-ireland" if data.location }
       ]
     }) }}
-    <p class="govuk-body govuk-!-margin-top-3"><a class="govuk-link" href="#" id="address-lookup-link">Lookup an address using a postcode instead</a></p>
+    <p class="govuk-body govuk-!-margin-top-3"><a class="govuk-link" href="#" id="address-lookup-link">Chwiliwch am gyfeiriad gan ddefnyddio cod post yn lle hynny</a></p>
   </div>
 
   {# Confirmation — the same Location details panel used by the other methods. #}
   <div id="address-confirmed"{% if not (data.location and data.location.addressSelected) %} hidden{% endif %}>
     <details class="govuk-details"{% if data.location and data.location.addressSelected %} open{% endif %}>
-      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Location details</span></summary>
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Manylion lleoliad</span></summary>
       <div class="govuk-details__text">
-        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Address</p>
+        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Cyfeiriad</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><span id="address-details-value">{{ data.location.addressSelected if data.location }}</span></p>
       </div>
     </details>
   </div>
 
+  {# Character-count hint: the "address" variant of the moved-bird line is
+     composed from the approved pin wording — confirm with the translator. #}
   {{ govukCharacterCount({
     id: "locationInfo",
     name: "locationInfo",
     maxlength: 500,
-    label: { text: "Tell us any other information about how to get to the location and find the dead bird, such as landmarks or buildings (optional)", classes: "govuk-label--s" },
-    hint: { text: "If you have moved the bird to a different location for any reason, give those details here. Make sure your selected address shows where you saw the bird in the first place." },
+    label: { text: "Rhowch unrhyw wybodaeth arall i ni am sut i gyrraedd y lleoliad a dod o hyd i'r aderyn marw, fel tirnodau neu adeiladau (dewisol)", classes: "govuk-label--s" },
+    hint: { text: "Os ydych chi wedi symud yr aderyn i leoliad gwahanol am unrhyw reswm, rhowch y manylion hynny yma. Gwnewch yn siŵr bod eich cyfeiriad a ddewiswyd yn dangos ble gwelsoch chi'r aderyn gyntaf." },
     errorMessage: { text: errors.locationInfo } if errors.locationInfo,
     value: data.location.info if data.location
   }) }}
 
-  {{ govukButton({ text: "Continue" }) }}
+  {{ govukButton({ text: "Parhau" }) }}
 
-  <p class="govuk-body"><a class="govuk-link" href="{{ basePath }}/location">Tell us the location a different way</a></p>
+  {# Link text composed — confirm with the translator. #}
+  <p class="govuk-body"><a class="govuk-link" href="{{ basePath }}/location">Rhoi'r lleoliad mewn ffordd wahanol</a></p>
 
 </form>
 {% endblock %}

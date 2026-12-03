@@ -9,9 +9,8 @@
 <form method="post" novalidate>
 
   {% if birdCount > 1 %}
-    {# More than one bird. The single-bird options are from the approved
-       translation; the "all birds…" wording is composed from those approved
-       terms and should be confirmed with the translator. #}
+    {# More than one bird. Multi-bird wording updated to the approved Welsh in
+       the translation grid (update after 14 Oct 2026). #}
     {{ govukRadios({
       name: "condition",
       fieldset: {
@@ -19,9 +18,9 @@
       },
       errorMessage: { text: errors.condition } if errors.condition,
       items: [
-        { value: "good", text: "Mae pob aderyn yn ffres neu'n gyfan gan mwyaf", hint: { text: "Mae'r cyrff yn gyfan neu bron yn gyfan." }, checked: data.condition == "good" },
-        { value: "decomposed", text: "Mae pob aderyn wedi pydru neu'n torri i lawr", hint: { text: "Efallai nad yw'r corff yn gyfan neu gallai fod aroglau cryf arno." }, checked: data.condition == "decomposed" },
-        { value: "mixed", text: "Adar mewn cyflyrau gwahanol", hint: { text: "Os nad ydyn nhw i gyd yn yr un cyflwr." }, checked: data.condition == "mixed" }
+        { value: "good", text: "Mae'r adar i gyd yn ffres ac yn gyfan ar y cyfan", hint: { text: "Mae'r cyrff yn gyfan neu bron yn gyfan." }, checked: data.condition == "good" },
+        { value: "decomposed", text: "Mae pob aderyn wedi dadelfennu neu'n dechrau dadelfennu", hint: { text: "Efallai na fydd y corff yn gyfan neu efallai fod ganddo arogl cryf." }, checked: data.condition == "decomposed" },
+        { value: "mixed", text: "Adar mewn cyflyrau gwahanol", hint: { text: "Os nad ydynt i gyd yn yr un cyflwr." }, checked: data.condition == "mixed" }
       ]
     }) }}
   {% else %}

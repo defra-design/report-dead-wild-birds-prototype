@@ -1,6 +1,6 @@
 {% extends "layouts/question.html" %}
 
-{% set pageName = "Did you touch the bird?" %}
+{% set pageName = "Wnaethoch chi gyffwrdd â'r aderyn?" %}
 {% set backLink = "/photo" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -8,26 +8,27 @@
 {% block form %}
 <form method="post" novalidate>
 
+  {# Question, options and explanatory text from the approved translation grid. #}
   {{ govukRadios({
     name: "touchedBird",
     fieldset: {
       legend: {
-        text: "Did you touch the bird?",
+        text: "Wnaethoch chi gyffwrdd â'r aderyn?",
         isPageHeading: true,
         classes: "govuk-fieldset__legend--l"
       }
     },
     errorMessage: { text: errors.touchedBird } if errors.touchedBird,
     items: [
-      { value: "bare-hands", text: "Yes, I did touch the bird with bare hands", checked: data.touchedBird == "bare-hands" },
-      { value: "gloves-or-bag", text: "Yes, I did touch the bird but I used gloves or a plastic bag, which I disposed of without touching the outside", checked: data.touchedBird == "gloves-or-bag" },
-      { value: "no", text: "No, I did not touch the bird at all", checked: data.touchedBird == "no" }
+      { value: "bare-hands", text: "Do, gwnes i gyffwrdd â'r aderyn â dwylo noeth", checked: data.touchedBird == "bare-hands" },
+      { value: "gloves-or-bag", text: "Do, gwnes i gyffwrdd â'r aderyn ond defnyddiais fenig neu fag plastig, a waredais heb gyffwrdd â'r tu allan", checked: data.touchedBird == "gloves-or-bag" },
+      { value: "no", text: "Naddo, wnes i ddim cyffwrdd â'r aderyn o gwbl", checked: data.touchedBird == "no" }
     ]
   }) }}
 
-  <p class="govuk-body">This will allow us to pass your details on to a health security team in case the bird tests positive for bird flu.</p>
+  <p class="govuk-body">Bydd hyn yn caniatáu i ni drosglwyddo eich manylion i dîm diogelwch iechyd rhag ofn y bydd yr aderyn yn profi'n bositif am ffliw adar.</p>
 
-  {{ govukButton({ text: "Continue" }) }}
+  {{ govukButton({ text: "Parhau" }) }}
 
 </form>
 {% endblock %}
