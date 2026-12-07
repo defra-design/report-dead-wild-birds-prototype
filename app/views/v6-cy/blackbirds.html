@@ -1,6 +1,6 @@
 {% extends "layouts/question.html" %}
 
-{% set pageName = "Were any of the dead birds blackbirds?" %}
+{% set pageName = "A oedd unrhyw un o'r adar marw yn fwyalchen?" %}
 {% set backLink = "/bird-type-and-number" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -8,24 +8,27 @@
 {% block form %}
 <form method="post" novalidate>
 
+  {# Question and error from the approved translation grid. The Yes/No answers
+     ("Oedd"/"Nac oedd") are composed to agree with the question verb and should
+     be confirmed with the translator. #}
   {{ govukRadios({
     name: "blackbirds",
     fieldset: {
       legend: {
-        text: "Were any of the dead birds blackbirds?",
+        text: "A oedd unrhyw un o'r adar marw yn fwyalchen?",
         isPageHeading: true,
         classes: "govuk-fieldset__legend--l"
       }
     },
     errorMessage: { text: errors.blackbirds } if errors.blackbirds,
     items: [
-      { value: "yes", text: "Yes", checked: data.blackbirds == "yes" },
-      { value: "no", text: "No", checked: data.blackbirds == "no" },
-      { value: "not-sure", text: "I'm not sure", checked: data.blackbirds == "not-sure" }
+      { value: "yes", text: "Oedd", checked: data.blackbirds == "yes" },
+      { value: "no", text: "Nac oedd", checked: data.blackbirds == "no" },
+      { value: "not-sure", text: "Dydw i ddim yn siŵr", checked: data.blackbirds == "not-sure" }
     ]
   }) }}
 
-  {{ govukButton({ text: "Continue" }) }}
+  {{ govukButton({ text: "Parhau" }) }}
 
 </form>
 {% endblock %}

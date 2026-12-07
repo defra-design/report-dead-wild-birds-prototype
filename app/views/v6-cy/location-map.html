@@ -1,6 +1,6 @@
 {% extends "layouts/question.html" %}
 
-{% set pageName = "Place your pin" %}
+{% set pageName = "Gosodwch eich pin" %}
 {% set backLink = "/location" %}
 
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
@@ -11,9 +11,9 @@
 
   <div class="govuk-form-group {%- if errors.map %} govuk-form-group--error{% endif %}">
     <h1 class="govuk-label-wrapper">
-      <label class="govuk-label govuk-label--l" for="map">Place your pin</label>
+      <label class="govuk-label govuk-label--l" for="map">Gosodwch eich pin</label>
     </h1>
-    <div id="map-hint" class="govuk-hint">Put a pin on the map as precisely as you can.</div>
+    <div id="map-hint" class="govuk-hint">Rhowch bin ar y map mor fanwl gywir ag y gallwch.</div>
     {% if errors.map %}{{ govukErrorMessage({ text: errors.map }) }}{% endif %}
 
     <div class="app-map" id="map" role="application" tabindex="0" aria-describedby="map-hint">
@@ -23,7 +23,7 @@
       <svg class="app-map__pin" id="map-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
         <path d="M12 0C7 0 3 4 3 9c0 6.5 9 15 9 15s9-8.5 9-15c0-5-4-9-9-9zm0 12.5A3.5 3.5 0 1 1 12 5.5a3.5 3.5 0 0 1 0 7z"/>
       </svg>
-      <p class="app-map__readout" id="map-readout">No location selected yet</p>
+      <p class="app-map__readout" id="map-readout">Ni ddewiswyd lleoliad eto</p>
     </div>
     <input type="hidden" name="lat" id="lat" value="{{ data.location.map.split(', ')[0] if data.location and data.location.map }}">
     <input type="hidden" name="lng" id="lng" value="{{ data.location.map.split(', ')[1] if data.location and data.location.map }}">
@@ -31,15 +31,15 @@
 
   {# Confirmation — the same Location details panel used by the other methods. #}
   <div id="map-confirmed"{% if not (data.location and data.location.map) %} hidden{% endif %}>
-    <p class="govuk-body">Location selected on the map
-      <a class="govuk-link govuk-!-margin-left-2" href="#" id="map-change">Change</a></p>
+    <p class="govuk-body">Dewiswyd lleoliad ar y map
+      <a class="govuk-link govuk-!-margin-left-2" href="#" id="map-change">Newid</a></p>
     <details class="govuk-details"{% if data.location and data.location.map %} open{% endif %}>
-      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Location details</span></summary>
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Manylion lleoliad</span></summary>
       <div class="govuk-details__text">
-        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Geographic coordinates</p>
+        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Cyfesurynnau daearyddol</p>
         <p class="govuk-body"><span id="map-coords">{{ data.location.map if data.location }}</span></p>
-        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Near address</p>
-        <p class="govuk-body govuk-!-margin-bottom-0">Approximate — based on the pin you placed</p>
+        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Cyfeiriad agos</p>
+        <p class="govuk-body govuk-!-margin-bottom-0">Brasamcan — yn seiliedig ar y pin a osodwyd gennych</p>
       </div>
     </details>
   </div>
@@ -48,15 +48,16 @@
     id: "locationInfo",
     name: "locationInfo",
     maxlength: 500,
-    label: { text: "Tell us any other information about how to get to the location and find the dead bird, such as landmarks or buildings (optional)", classes: "govuk-label--s" },
-    hint: { text: "If you have moved the bird to a different location for any reason, give those details here. Make sure your pin shows where you saw the bird in the first place." },
+    label: { text: "Rhowch unrhyw wybodaeth arall i ni am sut i gyrraedd y lleoliad a dod o hyd i'r aderyn marw, fel tirnodau neu adeiladau (dewisol)", classes: "govuk-label--s" },
+    hint: { text: "Os ydych chi wedi symud yr aderyn i leoliad gwahanol am unrhyw reswm, rhowch y manylion hynny yma. Gwnewch yn siŵr bod eich pin yn dangos ble gwelsoch chi'r aderyn gyntaf." },
     errorMessage: { text: errors.locationInfo } if errors.locationInfo,
     value: data.location.info if data.location
   }) }}
 
-  {{ govukButton({ text: "Continue" }) }}
+  {{ govukButton({ text: "Parhau" }) }}
 
-  <p class="govuk-body"><a class="govuk-link" href="{{ basePath }}/location">Tell us the location a different way</a></p>
+  {# Link text composed — confirm with the translator. #}
+  <p class="govuk-body"><a class="govuk-link" href="{{ basePath }}/location">Rhoi'r lleoliad mewn ffordd wahanol</a></p>
 
 </form>
 {% endblock %}
