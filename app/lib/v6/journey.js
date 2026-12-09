@@ -180,7 +180,14 @@ const VALIDATORS = {
   },
 
   condition: function (body, data) {
-    if (isBlank(body.condition)) return [{ field: 'condition', message: 'Select the condition of the bird.' }]
+    if (isBlank(body.condition)) {
+      // Plural when more than one bird was reported, to match the question.
+      const total = COUNT_KEYS.reduce(function (sum, key) {
+        return sum + ((data.counts && data.counts[key]) || 0)
+      }, 0)
+      const message = total > 1 ? 'Select the condition of the birds.' : 'Select the condition of the bird.'
+      return [{ field: 'condition', message: message }]
+    }
     data.condition = body.condition
     return []
   },
@@ -203,7 +210,7 @@ const VALIDATORS = {
 
   'location-map': function (body, data) {
     if (isBlank(body.lat) || isBlank(body.lng)) {
-      return [{ field: 'map', message: 'Select where you saw the bird on the map.' }]
+      return [{ field: 'map', message: 'No location selected yet' }]
     }
     const errors = locationInfoError(body)
     if (errors.length) return errors
