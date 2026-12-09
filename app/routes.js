@@ -93,10 +93,15 @@ function mountVersion (version) {
       const errors = journey.VALIDATORS[step](req.body, data)
 
       if (errors.length) {
+        // Localise the (English) validator messages when the version supplies a
+        // translator, for example the Welsh version (see app/lib/v6/errors-cy).
+        const shown = version.errorMessages
+          ? errors.map(function (e) { return { field: e.field, message: version.errorMessages.translate(e.message) } })
+          : errors
         return res.render(version.id + '/' + step, {
           returnToCheck: req.query.return === 'check',
-          errors: errorsByField(errors),
-          errorSummary: errorSummary(errors)
+          errors: errorsByField(shown),
+          errorSummary: errorSummary(shown)
         })
       }
 

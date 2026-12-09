@@ -1,6 +1,6 @@
 {% extends "layouts/question.html" %}
 
-{% set pageName = "Ar ba ddyddiad y gwelsoch chi'r aderyn?" %}
+{% set pageName = "Pryd y gwelsoch chi'r aderyn?" %}
 {% set backLink = "/are-you-reporting-a-dead-bird" %}
 
 {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
@@ -13,11 +13,12 @@
     namePrefix: "date",
     fieldset: {
       legend: {
-        text: "Ar ba ddyddiad y gwelsoch chi'r aderyn?",
+        text: "Pryd y gwelsoch chi'r aderyn?",
         isPageHeading: true,
         classes: "govuk-fieldset__legend--l"
       }
     },
+    hint: { text: "Rhowch y dyddiad y gwelsoch chi'r aderyn marw gyntaf." },
     errorMessage: { text: errors["date-seen"] } if errors["date-seen"],
     items: [
       { name: "day", label: "Diwrnod", classes: "govuk-input--width-2", value: data.dateSeen.day if data.dateSeen },

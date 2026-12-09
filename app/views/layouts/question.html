@@ -26,7 +26,7 @@ A question page only needs to provide the form itself:
 
       {% if errorSummary %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: "Cafwyd problem" if version.lang == "cy" else "There is a problem",
           errorList: errorSummary
         }) }}
       {% endif %}
