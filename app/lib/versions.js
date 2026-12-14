@@ -64,6 +64,9 @@ const VERSIONS = [
     phase: 'beta',
     feedbackUrl: 'https://defragroup.eu.qualtrics.com/jfe/form/SV_eyq0grlLV8o4xJs',
     altLang: { id: 'v6', label: 'English', lang: 'en' },
+    // Welsh translations of the shared v6 validation error messages; routes.js
+    // runs each error through this when the version sets it.
+    errorMessages: require('./v6/errors-cy'),
     changes: [
       'Welsh-language version of version 6',
       'Shares the version 6 journey and collection logic',
