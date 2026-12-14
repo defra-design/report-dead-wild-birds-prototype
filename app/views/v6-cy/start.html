@@ -1,22 +1,39 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "Report dead wild birds" %}
+{#
+Welsh version of the guidance/start page.
+
+The body copy (the service description, "What to report" / "What not to
+report", the help section, the safety warning, Garden Wildlife Health and
+"What we do") is the approved Welsh from the translation grid (rows 2-8).
+
+The GOV.UK guidance-page furniture is NOT in the grid, so it is composed from
+standard terms and should be confirmed with the translator: the breadcrumbs,
+the "Guidance" caption, the one-line summary, the From/Published/Last updated
+metadata and department names, the "Applies to" line, the email/print buttons,
+and the Related content / Explore the topic sidebar (including the titles of
+the external GOV.UK pages it links to). This page is prototype-only — the real
+guidance page's Welsh is served by GOV.UK.
+#}
+
+{% set pageName = "Rhoi gwybod am adar gwyllt marw" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 
 {# Breadcrumbs sit above the main content, as on a GOV.UK guidance page. The
-   links are placeholders - this is a prototype of the service, not GOV.UK. #}
+   links are placeholders - this is a prototype of the service, not GOV.UK.
+   Labels composed — confirm with the translator. #}
 {% block beforeContent %}
   {{ super() }}
   {{ govukBreadcrumbs({
     items: [
-      { text: "Home", href: "#" },
-      { text: "Environment", href: "#" },
-      { text: "Wildlife, animals, biodiversity and ecosystems", href: "#" },
-      { text: "Wildlife and habitat conservation", href: "#" },
-      { text: "Birds", href: "#" }
+      { text: "Hafan", href: "#" },
+      { text: "Yr Amgylchedd", href: "#" },
+      { text: "Bywyd gwyllt, anifeiliaid, bioamrywiaeth ac ecosystemau", href: "#" },
+      { text: "Cadwraeth bywyd gwyllt a chynefinoedd", href: "#" },
+      { text: "Adar", href: "#" }
     ]
   }) }}
 {% endblock %}
@@ -24,34 +41,35 @@
 {% block content %}
 
 {# Title block, styled like a GOV.UK guidance page: a "Guidance" label, the
-   title, and a one-line summary. #}
+   title, and a one-line summary. Caption and summary composed. #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">Guidance</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">Report dead wild birds</h1>
-    <p class="govuk-body-l">How to report dead wild birds.</p>
+    <span class="govuk-caption-l">Canllawiau</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-3">Rhoi gwybod am adar gwyllt marw</h1>
+    <p class="govuk-body-l">Sut i roi gwybod am adar gwyllt marw.</p>
   </div>
 </div>
 
 {# Publication metadata and the "Applies to" line with the Northern Ireland
-   link, matching the top of the live GOV.UK guidance page. Dates are the
-   live page's, shown here only so the prototype looks the same. #}
+   link. Metadata labels and department names composed — confirm with the
+   translator. Dates are the live page's, shown here only so the prototype
+   looks the same. #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-bottom-3">
-    <p class="govuk-body-s govuk-!-margin-bottom-1">From:
-      <a class="govuk-link" href="#">Department for Environment, Food &amp; Rural Affairs</a>
-      and
-      <a class="govuk-link" href="#">Animal and Plant Health Agency</a>
+    <p class="govuk-body-s govuk-!-margin-bottom-1">Gan:
+      <a class="govuk-link" href="#">Adran yr Amgylchedd, Bwyd a Materion Gwledig</a>
+      a'r
+      <a class="govuk-link" href="#">Asiantaeth Iechyd Anifeiliaid a Phlanhigion</a>
     </p>
-    <p class="govuk-body-s govuk-!-margin-bottom-1">Published: 13 December 2022</p>
-    <p class="govuk-body-s govuk-!-margin-bottom-3">Last updated: 17 May 2024</p>
+    <p class="govuk-body-s govuk-!-margin-bottom-1">Cyhoeddwyd: 13 Rhagfyr 2022</p>
+    <p class="govuk-body-s govuk-!-margin-bottom-3">Diweddarwyd ddiwethaf: 17 Mai 2024</p>
     <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-bottom-4">
     <div class="app-applies-to govuk-!-margin-bottom-6">
-      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">Applies to England, Scotland and Wales</p>
+      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">Yn berthnasol i Loegr, yr Alban a Chymru</p>
       <ul class="govuk-list">
         <li>
-          <a class="govuk-link" href="https://www.daera-ni.gov.uk/articles/wild-birds-and-advice-public" rel="noreferrer noopener" target="_blank">Guidance for Northern Ireland</a>
+          <a class="govuk-link" href="https://www.daera-ni.gov.uk/articles/wild-birds-and-advice-public" rel="noreferrer noopener" target="_blank">Canllawiau ar gyfer Gogledd Iwerddon</a>
         </li>
       </ul>
     </div>
@@ -59,98 +77,101 @@
 </div>
 
 {# Main body (left) with a Related content column (right), as on a GOV.UK
-   guidance page. The body is the existing prototype copy, unchanged. #}
+   guidance page. Body copy from the approved translation grid (rows 2-8). #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <p class="govuk-body">This service is to report dead wild birds for disease investigation.</p>
+    <p class="govuk-body">Dylech chi ddefnyddio'r gwasanaeth hwn i roi gwybod am adar gwyllt marw at ddibenion ymchwilio i glefydau.</p>
 
-    <h2 class="govuk-heading-m">What to report</h2>
+    <h2 class="govuk-heading-m">Yr hyn y dylech chi roi gwybod amdano</h2>
 
-    <p class="govuk-body">You should report:</p>
-
-    <ul class="govuk-list govuk-list--bullet">
-      <li>1 or more dead birds of prey, swans, geese, ducks, seabirds or, in Scotland, any blackbirds</li>
-      <li>5 or more dead wild birds of any other species found in one area at the same time</li>
-    </ul>
-
-    <h3 class="govuk-heading-s">What not to report</h3>
-
-    <p class="govuk-body">Do not report:</p>
+    <p class="govuk-body">Dylech chi roi gwybod am y canlynol:</p>
 
     <ul class="govuk-list govuk-list--bullet">
-      <li>living birds that are sick or injured</li>
-      <li>4 or fewer dead birds, except for the species already named</li>
+      <li>1 neu fwy o adar ysglyfaethus, elyrch, gwyddau, hwyaid, adar môr neu, yn yr Alban, unrhyw fwyeilch marw</li>
+      <li>5 neu fwy o adar gwyllt marw o unrhyw rywogaeth arall a ganfyddir mewn un ardal ar yr un pryd</li>
     </ul>
 
-    <p class="govuk-body">These birds will not be helpful for this monitoring programme so we will not collect them. There are other ways to deal with these birds.</p>
+    <h3 class="govuk-heading-s">Yr hyn na ddylech chi roi gwybod amdano</h3>
+
+    <p class="govuk-body">Peidiwch â rhoi gwybod am y canlynol:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>adar byw sy'n sâl neu wedi'u hanafu</li>
+      <li>4 neu lai o adar marw, heblaw'r rhywogaethau sydd eisoes wedi'u henwi</li>
+    </ul>
+
+    <p class="govuk-body">Ni fydd yr adar hyn yn ddefnyddiol ar gyfer y rhaglen fonitro hon, felly ni fyddwn yn eu casglu. Mae ffyrdd eraill o ymdrin â'r adar hyn.</p>
 
     {{ govukButton({
-      text: "Report now",
+      text: "Rhowch wybod nawr",
       href: basePath + "/are-you-reporting-a-dead-bird",
       isStartButton: true
     }) }}
 
-    <h2 class="govuk-heading-m">Get help with dead and injured birds</h2>
+    <h2 class="govuk-heading-m">Cael cymorth gydag adar marw ac adar wedi'u hanafu</h2>
 
-    <p class="govuk-body">If you’ve found a sick or injured bird that is still alive, follow the <a class="govuk-link" href="https://www.rspb.org.uk/birds-and-wildlife/if-you-find-an-injured-bird" rel="noreferrer noopener" target="_blank">RSPB’s guidance on what to do</a>.</p>
+    <p class="govuk-body">Os ydych chi wedi dod o hyd i aderyn sâl neu aderyn wedi'i anafu sy'n dal yn fyw, dilynwch <a class="govuk-link" href="https://www.rspb.org.uk/birds-and-wildlife/if-you-find-an-injured-bird" rel="noreferrer noopener" target="_blank">ganllawiau'r RSPB ar beth i'w wneud</a>.</p>
 
-    <p class="govuk-body">If you want to know how to dispose of dead wild birds on your property or ask for them to be removed from public land, read the guidance on <a class="govuk-link" href="https://www.gov.uk/guidance/removing-and-disposing-of-dead-wild-birds" rel="noreferrer noopener" target="_blank">removing and disposing of dead wild birds</a>.</p>
+    <p class="govuk-body">Os ydych chi am wybod sut i gael gwared ar adar gwyllt marw ar eich eiddo neu ofyn am iddynt gael eu symud o dir cyhoeddus, darllenwch y canllawiau ar <a class="govuk-link" href="https://www.gov.uk/guidance/removing-and-disposing-of-dead-wild-birds" rel="noreferrer noopener" target="_blank">symud adar gwyllt marw a chael gwared arnynt</a>.</p>
 
     {{ govukWarningText({
-      text: "Do not touch dead birds with bare hands.",
-      iconFallbackText: "Warning"
+      text: "Peidiwch â chyffwrdd ag adar marw â dwylo noeth.",
+      iconFallbackText: "Rhybudd"
     }) }}
 
-    <p class="govuk-body">If you’ve found a dead wild bird and suspect it has died as a result of:</p>
+    <p class="govuk-body">Os ydych chi wedi dod o hyd i aderyn gwyllt marw a'ch bod yn amau iddo farw o ganlyniad i un o'r canlynol:</p>
 
     <ul class="govuk-list govuk-list--bullet">
-      <li>wildlife crime, you should <a class="govuk-link" href="https://www.gov.uk/government/publications/wildlife-crime-and-how-to-report-it" rel="noreferrer noopener" target="_blank">report it to the police</a></li>
-      <li>poisoning from pesticides or rodenticides, contact the <a class="govuk-link" href="https://www.hse.gov.uk/pesticides/reducing-environmental-impact/wildlife/wildlife-incident-investigation-scheme.htm" rel="noreferrer noopener" target="_blank">Wildlife Incident Investigation Scheme (WISS)</a></li>
+      <li>troseddau bywyd gwyllt, dylech chi <a class="govuk-link" href="https://www.gov.uk/government/publications/wildlife-crime-and-how-to-report-it" rel="noreferrer noopener" target="_blank">roi gwybod i'r heddlu amdano</a></li>
+      <li>gwenwyno gan blaleiddiaid neu wenwyn llygod, cysylltwch â'r <a class="govuk-link" href="https://www.hse.gov.uk/pesticides/reducing-environmental-impact/wildlife/wildlife-incident-investigation-scheme.htm" rel="noreferrer noopener" target="_blank">Cynllun Ymchwilio i Ddigwyddiadau Bywyd Gwyllt (WISS)</a></li>
     </ul>
 
-    <p class="govuk-body">If you’ve found any birds you think are sick or dead from disease (excluding waterfowl, waders, gulls and birds of prey), you can send a ‘disease incident report’ to the <a class="govuk-link" href="https://www.gardenwildlifehealth.org/gwh-database/" rel="noreferrer noopener" target="_blank">Garden Wildlife Health reporting service</a>.</p>
+    <p class="govuk-body">Os ydych chi wedi dod o hyd i unrhyw adar rydych chi'n credu eu bod yn sâl neu wedi marw o achos clefyd (heb gynnwys adar dŵr, adar hirgoes, gwylanod nac adar ysglyfaethus), gallwch chi anfon ‘adroddiad am achos o glefyd’ i'r <a class="govuk-link" href="https://www.gardenwildlifehealth.org/gwh-database/" rel="noreferrer noopener" target="_blank">gwasanaeth adrodd am Iechyd Bywyd Gwyllt mewn Gerddi</a>.</p>
 
-    <h2 class="govuk-heading-m">What we do</h2>
+    <h2 class="govuk-heading-m">Yr hyn rydym yn ei wneud</h2>
 
-    <p class="govuk-body">We decide which eligible dead birds to collect based on their number, species, location and likely condition. We may test those we collect for bird flu or other diseases.</p>
+    <p class="govuk-body">Rydym yn penderfynu pa adar marw cymwys y dylid eu casglu yn seiliedig ar faint ohonynt sydd, eu rhywogaeth, eu lleoliad a'u cyflwr tebygol. Efallai y byddwn yn profi'r rhai rydym yn eu casglu am ffliw adar neu glefydau eraill.</p>
 
-    <p class="govuk-body">If you have trouble using the online form, call Defra’s help centre so someone can submit the details for you.</p>
+    <p class="govuk-body">Os byddwch yn cael trafferth defnyddio'r ffurflen ar-lein, ffoniwch ganolfan gymorth Defra er mwyn i rywun allu cyflwyno'r manylion ar eich rhan.</p>
 
-    <p class="govuk-body">Telephone: 03459 33 55 77</p>
+    <p class="govuk-body">Rhif ffôn: 03459 33 55 77</p>
 
-    {# Email signup and print, as at the foot of a GOV.UK guidance page. #}
+    {# Email signup and print, as at the foot of a GOV.UK guidance page.
+       Labels composed — confirm with the translator. #}
     <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-top-8 govuk-!-margin-bottom-4">
 
-    <h2 class="govuk-visually-hidden">Sign up for emails or print this page</h2>
+    <h2 class="govuk-visually-hidden">Cofrestru ar gyfer e-byst neu argraffu'r dudalen hon</h2>
 
-    <a class="app-publication-button app-publication-button--email" href="#">Get emails about this page</a>
-    <a class="app-publication-button app-publication-button--print" href="#" data-print-page>Print this page</a>
+    <a class="app-publication-button app-publication-button--email" href="#">Cael e-byst am y dudalen hon</a>
+    <a class="app-publication-button app-publication-button--print" href="#" data-print-page>Argraffu'r dudalen hon</a>
 
   </div>
 
   <div class="govuk-grid-column-one-third">
+    {# Sidebar headings and the external page titles composed — confirm with the
+       translator. The links still point to the English GOV.UK pages. #}
     <aside class="govuk-!-margin-top-3" role="complementary">
-      <h2 class="govuk-heading-s govuk-!-margin-bottom-2" id="related-content">Related content</h2>
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-2" id="related-content">Cynnwys cysylltiedig</h2>
       <nav role="navigation" aria-labelledby="related-content">
         <ul class="govuk-list govuk-!-font-size-16">
           <li class="govuk-!-margin-bottom-2">
-            <a class="govuk-link" href="https://www.gov.uk/guidance/avian-influenza-bird-flu" rel="noreferrer noopener" target="_blank">Bird flu (avian influenza) in poultry and other captive birds</a>
+            <a class="govuk-link" href="https://www.gov.uk/guidance/avian-influenza-bird-flu" rel="noreferrer noopener" target="_blank">Ffliw adar mewn dofednod ac adar caeth eraill</a>
           </li>
           <li class="govuk-!-margin-bottom-2">
-            <a class="govuk-link" href="https://www.gov.uk/guidance/removing-and-disposing-of-dead-wild-birds" rel="noreferrer noopener" target="_blank">Removing and disposing of dead wild birds</a>
+            <a class="govuk-link" href="https://www.gov.uk/guidance/removing-and-disposing-of-dead-wild-birds" rel="noreferrer noopener" target="_blank">Symud adar gwyllt marw a chael gwared arnynt</a>
           </li>
           <li class="govuk-!-margin-bottom-2">
-            <a class="govuk-link" href="https://www.gov.uk/guidance/bird-flu-prevention-zone" rel="noreferrer noopener" target="_blank">Bird flu prevention measures</a>
+            <a class="govuk-link" href="https://www.gov.uk/guidance/bird-flu-prevention-zone" rel="noreferrer noopener" target="_blank">Mesurau atal ffliw adar</a>
           </li>
         </ul>
       </nav>
 
-      <h2 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2" id="explore-topic">Explore the topic</h2>
+      <h2 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2" id="explore-topic">Archwilio'r pwnc</h2>
       <nav role="navigation" aria-labelledby="explore-topic">
         <ul class="govuk-list govuk-!-font-size-16">
           <li class="govuk-!-margin-bottom-2">
-            <a class="govuk-link" href="#">Birds</a>
+            <a class="govuk-link" href="#">Adar</a>
           </li>
         </ul>
       </nav>
