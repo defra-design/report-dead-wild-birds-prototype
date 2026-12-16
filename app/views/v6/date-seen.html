@@ -1,6 +1,6 @@
 {% extends "layouts/question.html" %}
 
-{% set pageName = "What date did you see the bird?" %}
+{% set pageName = "When did you see the bird?" %}
 {% set backLink = "/are-you-reporting-a-dead-bird" %}
 
 {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
@@ -13,11 +13,12 @@
     namePrefix: "date",
     fieldset: {
       legend: {
-        text: "What date did you see the bird?",
+        text: "When did you see the bird?",
         isPageHeading: true,
         classes: "govuk-fieldset__legend--l"
       }
     },
+    hint: { text: "Enter the date on which you first saw the dead bird." },
     errorMessage: { text: errors["date-seen"] } if errors["date-seen"],
     items: [
       { name: "day", classes: "govuk-input--width-2", value: data.dateSeen.day if data.dateSeen },
