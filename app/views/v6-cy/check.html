@@ -1,39 +1,55 @@
 {% extends "layouts/question.html" %}
 
-{% set pageName = "Check your answers before sending your report" %}
+{#
+Welsh "Check your answers" page.
+
+Row labels, the condition/touched-bird/method values, "No photo added", "None",
+the heading and the two buttons come from the approved translation grid (the
+CHECK YOUR ANSWERS row). A few strings are not in the grid and are composed from
+approved terms — confirm with the translator: "Change"/"Newid", the visually
+hidden change-link text, "Heb ei ddarparu" (Not provided), "(o'r lleoliad)",
+"Man agosaf", the "Reached safely" Yes/No/not-sure values, the "Mwyeilch"
+(Blackbirds) label, "Rhif ffôn" (Telephone) and the decomposed-condition value.
+
+Note: the bird species names in "Adar a ganfuwyd" come from the shared
+decision.speciesLabel (English), so they still show in English until that is
+localised.
+#}
+
+{% set pageName = "Gwiriwch eich atebion cyn anfon eich adroddiad" %}
 {% set backLink = "/contact" %}
 
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 
 {% block form %}
 
-<h1 class="govuk-heading-l">Check your answers before sending your report</h1>
+<h1 class="govuk-heading-l">Gwiriwch eich atebion cyn anfon eich adroddiad</h1>
 
 {% set change = "?return=check" %}
 
-{% set monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] %}
+{% set monthNames = ["", "Ionawr", "Chwefror", "Mawrth", "Ebrill", "Mai", "Mehefin", "Gorffennaf", "Awst", "Medi", "Hydref", "Tachwedd", "Rhagfyr"] %}
 
-{% set countryText = { "england": "England", "scotland": "Scotland", "wales": "Wales", "northern-ireland": "Northern Ireland" } %}
-{% set accessibleText = { "yes": "Yes", "no": "No", "not-sure": "I'm not sure" } %}
-{% set conditionText = { "good": "Good condition or mostly intact", "mixed": "Birds in different conditions", "decomposed": "Decomposed or breaking down" } %}
-{% set touchedBirdText = { "bare-hands": "Yes, with bare hands", "gloves-or-bag": "Yes, with gloves or a plastic bag", "no": "No" } %}
+{% set countryText = { "england": "Lloegr", "scotland": "Yr Alban", "wales": "Cymru", "northern-ireland": "Gogledd Iwerddon" } %}
+{% set accessibleText = { "yes": "Gellir", "no": "Na ellir", "not-sure": "Dydw i ddim yn siŵr" } %}
+{% set conditionText = { "good": "Cyflwr da neu'n gyfan gan mwyaf", "mixed": "Adar mewn cyflyrau gwahanol", "decomposed": "Wedi pydru neu'n torri i lawr" } %}
+{% set touchedBirdText = { "bare-hands": "Do, gyda dwylo noeth", "gloves-or-bag": "Do, gyda menig neu fag plastig", "no": "Naddo" } %}
 
 {% set countsHtml %}
   {%- if data.counts -%}
     {%- for key, n in data.counts -%}
       {%- if n > 0 %}{{ speciesLabel(key) }}: {{ n }}<br>{% endif -%}
     {%- endfor -%}
-  {%- else -%}Not provided{%- endif -%}
+  {%- else -%}Heb ei ddarparu{%- endif -%}
 {% endset %}
 {% set methodText = {
-  "map": "Selected on a map",
-  "address": "Address and postcode",
-  "what3words": "what3words"
+  "map": "Dewiswyd ar fap",
+  "address": "Cyfeiriad a chod post",
+  "what3words": "What3Words"
 } %}
 
 {% set locationHtml %}
   {%- if data.location -%}
-    {{ methodText[data.location.method] or "Not provided" }}
+    {{ methodText[data.location.method] or "Heb ei ddarparu" }}
     {%- if data.location.map %}<br>{{ data.location.map }}{% endif -%}
     {%- if data.location.addressSelected %}<br>{{ data.location.addressSelected }}{% elif data.location.postcode %}<br>{{ data.location.postcode }}{% endif -%}
     {%- if data.location.addressLine1 %}<br>{{ data.location.addressLine1 }}{% endif -%}
@@ -42,16 +58,16 @@
     {%- if data.location.addressCounty %}<br>{{ data.location.addressCounty }}{% endif -%}
     {%- if data.location.addressPostcode %}<br>{{ data.location.addressPostcode }}{% endif -%}
     {%- if data.location.what3words %}<br>///{{ data.location.what3words }}{% endif -%}
-    {%- if data.location.w3wPlace %}<br>Nearest place: {{ data.location.w3wPlace }}{% endif -%}
+    {%- if data.location.w3wPlace %}<br>Man agosaf: {{ data.location.w3wPlace }}{% endif -%}
     {%- if data.location.info %}<br>{{ data.location.info }}{% endif -%}
-  {%- else -%}Not provided{%- endif -%}
+  {%- else -%}Heb ei ddarparu{%- endif -%}
 {% endset %}
 
-{% set blackbirdsText = { "yes": "Yes", "no": "No", "not-sure": "I'm not sure" } %}
+{% set blackbirdsText = { "yes": "Oedd", "no": "Nac oedd", "not-sure": "Dydw i ddim yn siŵr" } %}
 {% set blackbirdRows = [] %}
 {% if data.blackbirds %}
   {% set blackbirdRows = [
-    { key: { text: "Blackbirds" }, value: { text: blackbirdsText[data.blackbirds] or "Not provided" }, actions: { items: [ { href: basePath + "/blackbirds" + change, text: "Change", visuallyHiddenText: "whether any of the birds were blackbirds" } ] } }
+    { key: { text: "Mwyeilch" }, value: { text: blackbirdsText[data.blackbirds] or "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/blackbirds" + change, text: "Newid", visuallyHiddenText: "a oedd unrhyw un o'r adar yn fwyeilch" } ] } }
   ] %}
 {% endif %}
 
@@ -63,26 +79,26 @@
 
 {{ govukSummaryList({
   rows: [
-    { key: { text: "Date seen" }, value: { text: (data.dateSeen.day ~ " " ~ monthNames[data.dateSeen.month] ~ " " ~ data.dateSeen.year) if data.dateSeen else "Not provided" }, actions: { items: [ { href: basePath + "/date-seen" + change, text: "Change", visuallyHiddenText: "date seen" } ] } },
-    { key: { text: "Location" }, value: { html: locationHtml }, actions: { items: [ { href: basePath + locationChange + change, text: "Change", visuallyHiddenText: "location" } ] } },
-    { key: { text: "Country" }, value: { text: (countryText[data.country] ~ " (from location)") if data.country else "Not provided" } },
-    { key: { text: "Birds found" }, value: { html: countsHtml }, actions: { items: [ { href: basePath + "/bird-type-and-number" + change, text: "Change", visuallyHiddenText: "the birds you found" } ] } }
+    { key: { text: "Dyddiad gweld" }, value: { text: (data.dateSeen.day ~ " " ~ monthNames[data.dateSeen.month] ~ " " ~ data.dateSeen.year) if data.dateSeen else "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/date-seen" + change, text: "Newid", visuallyHiddenText: "dyddiad gweld" } ] } },
+    { key: { text: "Lleoliad" }, value: { html: locationHtml }, actions: { items: [ { href: basePath + locationChange + change, text: "Newid", visuallyHiddenText: "lleoliad" } ] } },
+    { key: { text: "Gwlad" }, value: { text: (countryText[data.country] ~ " (o'r lleoliad)") if data.country else "Heb ei ddarparu" } },
+    { key: { text: "Adar a ganfuwyd" }, value: { html: countsHtml }, actions: { items: [ { href: basePath + "/bird-type-and-number" + change, text: "Newid", visuallyHiddenText: "yr adar a ganfuwyd gennych" } ] } }
   ].concat(blackbirdRows).concat([
-    { key: { text: "Reached safely" }, value: { text: accessibleText[data.accessible] or "Not provided" }, actions: { items: [ { href: basePath + "/accessible" + change, text: "Change", visuallyHiddenText: "whether the bird can be reached safely" } ] } },
-    { key: { text: "Condition" }, value: { text: conditionText[data.condition] or "Not provided" }, actions: { items: [ { href: basePath + "/condition" + change, text: "Change", visuallyHiddenText: "condition" } ] } },
-    { key: { text: "Photo" }, value: { text: data.photo if data.photo else "No photo added" }, actions: { items: [ { href: basePath + "/photo" + change, text: "Change", visuallyHiddenText: "photo" } ] } },
-    { key: { text: "Touched the bird" }, value: { text: touchedBirdText[data.touchedBird] or "Not provided" }, actions: { items: [ { href: basePath + "/touched-bird" + change, text: "Change", visuallyHiddenText: "whether you touched the bird" } ] } },
-    { key: { text: "Anything else" }, value: { text: data.anythingElse if data.anythingElse else "None" }, actions: { items: [ { href: basePath + "/anything-else" + change, text: "Change", visuallyHiddenText: "anything else" } ] } },
-    { key: { text: "Name" }, value: { text: data.name if data.name else "Not provided" }, actions: { items: [ { href: basePath + "/contact" + change, text: "Change", visuallyHiddenText: "name" } ] } },
-    { key: { text: "Telephone" }, value: { text: data.phone if data.phone else "Not provided" }, actions: { items: [ { href: basePath + "/contact" + change, text: "Change", visuallyHiddenText: "telephone" } ] } },
-    { key: { text: "Email" }, value: { text: data.email if data.email else "Not provided" }, actions: { items: [ { href: basePath + "/contact" + change, text: "Change", visuallyHiddenText: "email" } ] } }
+    { key: { text: "Wedi cyrraedd yn ddiogel" }, value: { text: accessibleText[data.accessible] or "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/accessible" + change, text: "Newid", visuallyHiddenText: "a ellir cyrraedd yr aderyn yn ddiogel" } ] } },
+    { key: { text: "Cyflwr" }, value: { text: conditionText[data.condition] or "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/condition" + change, text: "Newid", visuallyHiddenText: "cyflwr" } ] } },
+    { key: { text: "Llun" }, value: { text: data.photo if data.photo else "Nid ychwanegwyd llun" }, actions: { items: [ { href: basePath + "/photo" + change, text: "Newid", visuallyHiddenText: "llun" } ] } },
+    { key: { text: "Wedi cyffwrdd â'r aderyn" }, value: { text: touchedBirdText[data.touchedBird] or "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/touched-bird" + change, text: "Newid", visuallyHiddenText: "a wnaethoch chi gyffwrdd â'r aderyn" } ] } },
+    { key: { text: "Unrhyw beth arall" }, value: { text: data.anythingElse if data.anythingElse else "Dim" }, actions: { items: [ { href: basePath + "/anything-else" + change, text: "Newid", visuallyHiddenText: "unrhyw beth arall" } ] } },
+    { key: { text: "Enw" }, value: { text: data.name if data.name else "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/contact" + change, text: "Newid", visuallyHiddenText: "enw" } ] } },
+    { key: { text: "Rhif ffôn" }, value: { text: data.phone if data.phone else "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/contact" + change, text: "Newid", visuallyHiddenText: "rhif ffôn" } ] } },
+    { key: { text: "E-bost" }, value: { text: data.email if data.email else "Heb ei ddarparu" }, actions: { items: [ { href: basePath + "/contact" + change, text: "Newid", visuallyHiddenText: "cyfeiriad e-bost" } ] } }
   ])
 }) }}
 
-<h2 class="govuk-heading-m">Now send your report</h2>
+<h2 class="govuk-heading-m">Nawr anfonwch eich adroddiad</h2>
 
 <form method="post" novalidate>
-  {{ govukButton({ text: "Accept and send report" }) }}
+  {{ govukButton({ text: "Derbyn ac anfon adroddiad" }) }}
 </form>
 
 {% endblock %}
